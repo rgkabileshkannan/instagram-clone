@@ -1,3 +1,7 @@
+.full {
+  background-color: rgb(255, 255, 255);
+}
+
 .w-20 {
   width: 20%;
 }
@@ -11,8 +15,8 @@
   margin-right: 10px;
 }
 .story {
-   height:80px;
-   padding:10px;
+  height: 80px;
+  padding: 10px;
 }
 .dp {
   height: 30px;
@@ -20,32 +24,37 @@
   margin-top: 5px;
   margin-right: 5px;
   margin-bottom: 20px;
-  
+}
+.postpro {
+  margin-top: 5px;
+}
+
+.namep {
+  font-size: 30px;
 }
 .image {
   height: 600px;
-  width:800px
+  width: 800px;
 }
 .down {
-
   font-size: 30px;
 }
 .like {
-  font-size: 25px;
+  font-size: 20px;
 }
 .caption {
-  font-size: 30px;
+  font-size: 20px;
 }
 .swt {
-
   width: 270px;
+  margin-right: -130px;
 }
 .suggestion .dp {
-
   margin-top: 0px;
 }
 .storydp {
   width: 40px;
+  border-radius: 50%;
 }
 .story-img {
   width: 70px;
@@ -70,4 +79,146 @@
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid white;
+}
+.profile {
+  width: 100px;
+  height: 100px;
+}
+
+.storycontainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  min-height: 80vh;
+}
+
+.makesize {
+  height: 700px;
+  width: 500px;
+}
+.storycontainer i {
+  font-size: 30px;
+}
+.follow {
+  background-color: rgb(96, 96, 233);
+  width: 100px;
+  height: 30px;
+  border-radius: 10px;
+  color: white;
+  margin-left: 100px;
+  margin-right: 40px;
+}
+.logo {
+  background-color: rgb(96, 96, 233);
+  width: 100px;
+  height: 30px;
+  border-radius: 10px;
+  color: white;
+  margin-left: 100px;
+  margin-right: 40px;
+}
+.viewbu {
+  width: 100px;
+  height: 30px;
+}
+
+.logincontainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #fafafa;
+}
+
+.logincontainer img {
+  width: 300px;
+  margin-bottom: 30px;
+}
+
+.loginbox {
+  width: 350px;
+  padding: 35px;
+  border: 1px solid #dbdbdb;
+  background: white;
+  text-align: center;
+}
+
+.loginbox h1 {
+  font-family: cursive;
+  margin-bottom: 30px;
+}
+
+.loginbox input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid #dbdbdb;
+  background: #fafafa;
+}
+
+.loginbox button {
+  width: 100%;
+  padding: 10px;
+  background-color: #0095f6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+.loginbox p {
+  margin-top: 20px;
+  font-size: 14px;
+}
+.propost {
+  height: 400px;
+  width: 400px;
+  margin: 10px 20px 30px 40px;
+}
+
+.icon-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.icon-container i {
+  font-size: 25px;
+}
+.viewback {
+  margin-top: -600px;
+  display: flex;
+  justify-content: end;
+}
+.password-container {
+  position: relative;
+}
+.hoveritem div {
+  background-color: #f0f0f0;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.hoveritem active {
+  background-color: #1e3a8a !important;
+  color: white !important;
+}
+.sidebar-item {
+  display: block;
+  padding: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: black;
+}
+
+.sidebar-item:hover {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.sidebar-item.active {
+  background-color: darkblue;
+  color: white;
 }

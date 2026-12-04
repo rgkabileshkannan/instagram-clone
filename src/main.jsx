@@ -1,29 +1,47 @@
-
 import { createRoot } from "react-dom/client";
-import "./index.css";
+
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { Provider } from "react-redux";
+import { store } from "./features/store.js";
+import Login from "./pages/Login.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import App from "./App.jsx";
-import { createBrowserRouter,RouterProvider } from "react-router-dom";
-import Viewstory from "./Viewstory.jsx";
+import Feed from "./pages/Feed.jsx";
+import Viewstory from "./pages/Viewstory.jsx";
+import Profile from "./pages/Profile.jsx";
+import AdminDashboard from "./admin/admindashboard.jsx";
+import "./index.css";
 
-
-const router = createBrowserRouter(
-  [
-    {
-      path:"/",
-      element:<App/>
-    },
-    {
-      path: "/story/:id",
-      element:<Viewstory/>
-      
-    }
-  ]
-)
-
-
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Login />,
+  },
+  {
+    element: <ProtectedRoute />,
+    children: [
+      {
+        path: "/home",
+        element: <App />,
+        children: [
+          { index: true, element: <Feed /> },
+          { path: "profile", element: <Profile /> },
+        ],
+      },
+      {
+        path: "/story/:id/:tot",
+        element: <Viewstory />,
+      },
+      {
+        path: "/admin/dashboard",
+        element: <AdminDashboard />,
+      },
+    ],
+  },
+]);
 
 createRoot(document.getElementById("root")).render(
-  
-    <RouterProvider router={router}/>
-
+  <Provider store={store}>
+    <RouterProvider router={router} />
+  </Provider>,
 );

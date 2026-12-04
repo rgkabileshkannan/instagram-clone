@@ -1,8 +1,8 @@
 {
   "posts": [
     {
-      "id": 1,
-      "username": "john_doe",
+      "id": "1",
+      "username": "jack",
       "profileImage": "https://i.pravatar.cc/150?img=12",
       "postImage": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800",
       "location": "Bali, Indonesia",
@@ -13,8 +13,8 @@
       "isLiked": false
     },
     {
-      "id": 2,
-      "username": "sarah_wilson",
+      "id": "2",
+      "username": "sara",
       "profileImage": "https://i.pravatar.cc/150?img=47",
       "postImage": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=800",
       "location": "Maldives",
@@ -25,8 +25,8 @@
       "isLiked": true
     },
     {
-      "id": 3,
-      "username": "alex_travel",
+      "id": "3",
+      "username": "alex",
       "profileImage": "https://i.pravatar.cc/150?img=33",
       "postImage": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800",
       "location": "Switzerland",
@@ -37,8 +37,8 @@
       "isLiked": false
     },
     {
-      "id": 4,
-      "username": "emma_photo",
+      "id": "4",
+      "username": "emma",
       "profileImage": "https://i.pravatar.cc/150?img=44",
       "postImage": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800",
       "location": "London",
@@ -49,8 +49,8 @@
       "isLiked": false
     },
     {
-      "id": 5,
-      "username": "mike_fitness",
+      "id": "5",
+      "username": "mike",
       "profileImage": "https://i.pravatar.cc/150?img=15",
       "postImage": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800",
       "location": "New York",
@@ -61,81 +61,120 @@
       "isLiked": true
     }
   ],
-
-
-  "profile":
-  {
-    "username": "kabilesh",
-      "profileImage": "https://i.pravatar.cc/150?img=12",
-      "postImage": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
-
-  },
-
-  "suggestion":[
+  "profiles": [
     {
-
-    "username": "pragrateesh",
-      "profileImage": "https://i.pravatar.cc/150?img=12",
-      "postImage": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800"
-
+      "id": "1",
+      "username": "kabi",
+      "profileImage": "/src/assets/kabi.webp",
+      "bio": "Welcome to my Instagram",
+      "followers": 100,
+      "following": 50
     },
     {
-        "username": "yuvaraj",
-      "profileImage": "https://i.pravatar.cc/150?img=47",
-      "postImage": "https://images.unsplash.com/photo-1518837695005-2083093"
+      "id": "2",
+      "username": "ram",
+      "profileImage": "/src/assets/ram.webp",
+      "bio": "Living my life",
+      "followers": 250,
+      "following": 120
     },
     {
-        "username": "rithesh",
-      "profileImage": "https://i.pravatar.cc/150?img=33",
-      "postImage": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800"
-
-    },
-    {
-       "username": "yayha",
-      "profileImage": "https://i.pravatar.cc/150?img=44",
-      "postImage": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800" 
-    },
-    {
-         "username": "elang",
-      "profileImage": "https://i.pravatar.cc/150?img=15",
-      "postImage": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800"
+      "id": "3",
+      "username": "sam",
+      "profileImage": "/src/assets/sam.webp",
+      "bio": "Enjoy every moment",
+      "followers": 180,
+      "following": 90
     }
-],
-
- "story": [
+  ],
+  "suggestion": [
     {
-      "id": 1,
+      "username": "pragatheesh",
+      "profileImage": "https://i.pravatar.cc/150?img=12",
+      "postImage": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800",
+      "id": "sSDSw6JSoT8"
+    },
+    {
+      "username": "yuvaraj",
+      "profileImage": "https://i.pravatar.cc/150?img=47",
+      "postImage": "https://images.unsplash.com/photo-1518837695005-2083093",
+      "id": "F0wIf-70oVk"
+    },
+    {
+      "username": "rithish",
+      "profileImage": "https://i.pravatar.cc/150?img=33",
+      "postImage": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=800",
+      "id": "N9JCrbxNPzE"
+    },
+    {
+      "username": "yahya",
+      "profileImage": "https://i.pravatar.cc/150?img=44",
+      "postImage": "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800",
+      "id": "j9NNvjXe89M"
+    },
+    {
+      "username": "elang",
+      "profileImage": "https://i.pravatar.cc/150?img=15",
+      "id": "6I_ba9YeLDQ"
+    }
+  ],
+  "story": [
+    {
+      "id": "1",
       "username": "john_doe",
       "profileImage": "https://i.pravatar.cc/150?img=12",
-      "postImage": "src/assets/s1.jpg"
+      "postImage": "/src/assets/s1.jpg"
     },
     {
-      "id": 2,
+      "id": "2",
       "username": "sarah_wilson",
       "profileImage": "https://i.pravatar.cc/150?img=47",
-      "postImage": "src/assets/s2.jpg"
+      "postImage": "/src/assets/s2.jpg"
     },
     {
-      "id": 3,
+      "id": "3",
       "username": "alex_travel",
       "profileImage": "https://i.pravatar.cc/150?img=33",
-      "postImage": "src/assets/s3.jpg"
-      
+      "postImage": "/src/assets/s3.jpg"
     },
     {
-      "id": 4,
+      "id": "4",
       "username": "emma_photo",
       "profileImage": "https://i.pravatar.cc/150?img=44",
-      "postImage": "src/assets/s4.jpg"
-    
-      
+      "postImage": "/src/assets/s4.jpg"
     },
     {
-      "id": 5,
+      "id": "5",
       "username": "mike_fitness",
       "profileImage": "https://i.pravatar.cc/150?img=15",
-      "postImage": "src/assets/s5.jpg"
-      
+      "postImage": "/src/assets/s5.jpg"
     }
-  ]
+  ],
+  "user": [
+    {
+      "id": "1",
+      "username": "kabi",
+      "password": "kabi",
+      "role": "user"
+    },
+    {
+      "id": "2",
+      "username": "ram",
+      "password": "ram123",
+      "role": "user"
+    },
+    {
+      "id": "3",
+      "username": "sam",
+      "password": "sam123",
+      "role": "user"
+    },
+    {
+      "id": "4",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
