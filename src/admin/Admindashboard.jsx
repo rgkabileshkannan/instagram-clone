@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { logout } from "../features/authslice";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -10,20 +12,16 @@ function AdminDashboard() {
   const [loading, setloading] = useState(true);
   const [editId, seteditId] = useState(null);
   const [newUsername, setnewUsername] = useState("");
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    axios
-      .get("http://localhost:3001/user")
-      .then((res) => {
-        setusers(res.data);
-      })
-      .catch((err) => {
-        console.log(err);
-      });
-    axios
-      .get("http://localhost:3001/posts")
-      .then((res) => {
-        setposts(res.data);
+    Promise.all([
+      axios.get("http://localhost:3001/user"),
+      axios.get("http://localhost:3001/posts"),
+    ])
+      .then(([userRes, postRes]) => {
+        setusers(userRes.data);
+        setposts(postRes.data);
       })
       .catch((err) => {
         console.log(err);
@@ -32,19 +30,22 @@ function AdminDashboard() {
         setloading(false);
       });
   }, []);
+  //------------------------get user and post
 
   useEffect(() => {
     const role = localStorage.getItem("role");
 
     if (role !== "admin") {
-      navigate("/");
+      navigate("/", { replace: true });
     }
   }, [navigate]);
+  //------------------------check admin
 
   function deleteUser(id) {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this user?",
     );
+
     if (confirmDelete) {
       axios
         .delete(`http://localhost:3001/user/${id}`)
@@ -57,6 +58,8 @@ function AdminDashboard() {
         });
     }
   }
+  //------------------------delete the user
+
   function editUser(user) {
     seteditId(user.id);
     setnewUsername(user.username);
@@ -74,8 +77,11 @@ function AdminDashboard() {
         setnewUsername("");
         alert("Username updated successfully");
       })
-      .catch((err) => console.log(err));
+      .catch((err) => {
+        console.log(err);
+      });
   }
+  //------------------------update the user
 
   function deletePost(id) {
     const confirmDelete = window.confirm(
@@ -90,22 +96,31 @@ function AdminDashboard() {
 
           alert("Post deleted successfully");
         })
-        .catch((err) => console.log(err));
+        .catch((err) => {
+          console.log(err);
+        });
     }
   }
+  //------------------------delete the post
+
   function adminLogout() {
     localStorage.removeItem("user");
     localStorage.removeItem("role");
 
-    navigate("/");
+    dispatch(logout());
+
+    navigate("/", { replace: true });
   }
+  //------------------------remove user and role from local storage and navigate to login page
 
   return (
     <div className="container mt-5">
       <h2>Admin Dashboard</h2>
+
       <button className="btn btn-danger" onClick={adminLogout}>
         Logout
       </button>
+
       <p>Welcome Admin!</p>
 
       <div className="d-flex gap-4 mt-4">

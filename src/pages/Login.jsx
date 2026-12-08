@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { login } from "../features/authslice";
+
+import { Link } from "react-router-dom";
+import { login, logout } from "../features/authslice";
 
 function Login() {
   const [username, setusername] = useState("");
@@ -10,6 +12,12 @@ function Login() {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  useEffect(() => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("role");
+
+    dispatch(logout());
+  }, [dispatch]);
 
   function handlelogin(e) {
     e.preventDefault();
@@ -62,14 +70,14 @@ function Login() {
 
         <input
           type="text"
-          placeholder="phone number,username or email"
+          placeholder="Phone number,username or email"
           value={username}
           onChange={(e) => setusername(e.target.value)}
         />
-        <div className="password-container">
+        <div className="password-container ">
           <input
             type={showPassword ? "text" : "password"}
-            placeholder="password"
+            placeholder="Password"
             value={password}
             onChange={(e) => setpassword(e.target.value)}
           />
@@ -88,14 +96,16 @@ function Login() {
           </span>
         </div>
 
-        <button type="submit">Log in</button>
+        <button className="btn btn-primary" type="submit">
+          Log in
+        </button>
 
         <p>Forget password ?</p>
 
         <hr />
 
         <p>
-          Create new account - <b>sign up</b>
+          Create new account - <Link to="/signup">Sign up</Link>
         </p>
       </form>
     </div>

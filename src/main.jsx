@@ -9,7 +9,8 @@ import App from "./App.jsx";
 import Feed from "./pages/Feed.jsx";
 import Viewstory from "./pages/Viewstory.jsx";
 import Profile from "./pages/Profile.jsx";
-import AdminDashboard from "./admin/admindashboard.jsx";
+import AdminDashboard from "./admin/Admindashboard.jsx";
+import Signup from "./pages/Signup.jsx";
 import "./index.css";
 
 const router = createBrowserRouter([
@@ -18,7 +19,11 @@ const router = createBrowserRouter([
     element: <Login />,
   },
   {
-    element: <ProtectedRoute />,
+    path: "/signup",
+    element: <Signup />,
+  },
+  {
+    element: <ProtectedRoute role="user" />,
     children: [
       {
         path: "/home",
@@ -32,6 +37,11 @@ const router = createBrowserRouter([
         path: "/story/:id/:tot",
         element: <Viewstory />,
       },
+    ],
+  },
+  {
+    element: <ProtectedRoute role="admin" />,
+    children: [
       {
         path: "/admin/dashboard",
         element: <AdminDashboard />,

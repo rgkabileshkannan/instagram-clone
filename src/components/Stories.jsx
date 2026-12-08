@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 function Stories() {
   const [story, setstory] = useState([]);
   const navigate = useNavigate();
-  let tot = story.length;
+  const tot = story.length;
 
   function fetchstory() {
     fetch("http://localhost:3001/story")
@@ -18,31 +18,33 @@ function Stories() {
   }, []);
 
   return (
-    <div className=" story d-flex  mb-4">
+    <div className="story-list" aria-label="Stories">
       {story.length > 0 ? (
         story.map((sto) => (
-          <div
+          <button
             key={sto.id}
-            className="mx-1"
+            type="button"
+            className="story-item"
+            aria-label={`View ${sto.username}'s story`}
             onClick={() => {
               navigate(`/story/${sto.id}/${tot}`);
             }}
           >
-            <div className="story-img">
+            <span className="story-item__ring">
               <img
                 src={sto.profileImage}
-                alt="dp"
-                className="storydp  rounded-circle"
+                alt=""
+                className="story-item__avatar"
               />
-            </div>
+            </span>
 
-            <p className="text-truncate" style={{ width: "50px" }}>
+            <span className="story-item__name">
               {sto.username}
-            </p>
-          </div>
+            </span>
+          </button>
         ))
       ) : (
-        <p>loading</p>
+        <p className="stories-loading">Loading stories...</p>
       )}
     </div>
   );

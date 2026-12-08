@@ -1,25 +1,43 @@
 import { NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
+import instagramLogo from "../assets/instagram-logo.png";
+import instagramWordmark from "../assets/Instatextlogo.webp";
 
 function Sidebar() {
   const user = useSelector((state) => state.auth.user);
 
   return (
-    <div className="m-3 position-fixed">
-      <div className="d-flex flex-column gap-3">
-        <img className="logotext" src="src\assets\Instatextlogo.webp" alt="" />
-        <h5>{user}</h5>
+    <div className="sidebar-panel">
+      <section className="sidebar-brand" aria-label="Instagram">
+        <img
+          className="sidebar-brand__wordmark"
+          src={instagramWordmark}
+          alt="Instagram"
+        />
+        <img
+          className="sidebar-brand__icon"
+          src={instagramLogo}
+          alt=""
+          aria-hidden="true"
+        />
+        {user && <span className="sidebar-brand__user">{user}</span>}
+      </section>
 
-        <div className="hoveritem">
-          <NavLink to="/home" end className="sidebar-item">
-            <i className="bi bi-house"></i> Home
-          </NavLink>
+      <nav className="sidebar-nav" aria-label="Main navigation">
+        <NavLink to="/home" end className="sidebar-nav__link" aria-label="Home">
+          <i className="bi bi-house" aria-hidden="true"></i>
+          <span className="sidebar-nav__label">Home</span>
+        </NavLink>
 
-          <NavLink to="/home/profile" className="sidebar-item">
-            <i className="bi bi-person"></i> Profile
-          </NavLink>
-        </div>
-      </div>
+        <NavLink
+          to="/home/profile"
+          className="sidebar-nav__link"
+          aria-label="Profile"
+        >
+          <i className="bi bi-person" aria-hidden="true"></i>
+          <span className="sidebar-nav__label">Profile</span>
+        </NavLink>
+      </nav>
     </div>
   );
 }

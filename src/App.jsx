@@ -4,19 +4,17 @@ import Suggestion from "./components/Suggestion";
 
 function App() {
   return (
-    <>
-      <div className=" full d-flex vh-100">
-        <div className="w-20">
-          <Sidebar />
-        </div>
-        <div className="w-50">
-          <Outlet />
-        </div>
-        <div className="w-30">
-          <Suggestion />
-        </div>
-      </div>
-    </>
+    <div className="home-layout">
+      <aside className="home-layout__sidebar" aria-label="Sidebar">
+        <Sidebar />
+      </aside>
+      <main className="home-layout__content">
+        <Outlet />
+      </main>
+      <aside className="home-layout__suggestions" aria-label="Suggestions">
+        <Suggestion />
+      </aside>
+    </div>
   );
 }
 
