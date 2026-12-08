@@ -10,6 +10,7 @@ const authslice = createSlice({
     user: savedUser,
     role: savedRole,
     loggedIn: Boolean(savedUser),
+    profileRefresh: false,
   },
 
   reducers: {
@@ -28,9 +29,14 @@ const authslice = createSlice({
     updateusername: (state, action) => {
       state.user = action.payload;
     },
+
+    profileUpdated: (state) => {
+      state.profileRefresh = !state.profileRefresh;
+    },
   },
 });
 
-export const { login, logout, updateusername } = authslice.actions;
+export const { login, logout, updateusername, profileUpdated } =
+  authslice.actions;
 
 export default authslice.reducer;

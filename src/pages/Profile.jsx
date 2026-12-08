@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useSelector, useDispatch } from "react-redux";
-import { updateusername } from "../features/authslice";
+import { updateusername, profileUpdated } from "../features/authslice";
 
 function Profile() {
   const user = useSelector((state) => state.auth.user);
+
+  const profileRefresh = useSelector((state) => state.auth.profileRefresh);
 
   const [profile, setprofile] = useState(null);
   const [posts, setposts] = useState([]);
@@ -21,38 +23,42 @@ function Profile() {
 
   const dispatch = useDispatch();
 
-  // Load profile and posts
+  // Load profile using Redux refresh
   useEffect(() => {
-    axios
-      .get(
-        `http://localhost:3001/profiles?username=${encodeURIComponent(user)}`,
-      )
-      .then((res) => setprofile(res.data[0]))
-      .catch((err) => console.log(err));
-
-    axios
-      .get(`http://localhost:3001/posts?username=${encodeURIComponent(user)}`)
-      .then((res) => setposts(res.data))
-      .catch((err) => console.log(err));
-  }, [user]);
-
-  // Refresh profile counts after Follow, Unfollow or Remove
-  useEffect(() => {
-    function refreshProfile() {
-      axios
-        .get(
+    async function refreshProfile() {
+      try {
+        const res = await axios.get(
           `http://localhost:3001/profiles?username=${encodeURIComponent(user)}`,
-        )
-        .then((res) => setprofile(res.data[0]))
-        .catch((err) => console.log(err));
+        );
+
+        setprofile(res.data[0]);
+      } catch (err) {
+        console.log(err);
+      }
     }
 
-    refreshProfile();
-    // window.addEventListener("followCountsUpdated", refreshProfile);
+    if (user) {
+      refreshProfile();
+    }
+  }, [user, profileRefresh]);
 
-    // return () => {
-    //   window.removeEventListener("followCountsUpdated", refreshProfile);
-    // };
+  // Load posts
+  useEffect(() => {
+    async function loadPosts() {
+      try {
+        const res = await axios.get(
+          `http://localhost:3001/posts?username=${encodeURIComponent(user)}`,
+        );
+
+        setposts(res.data);
+      } catch (err) {
+        console.log(err);
+      }
+    }
+
+    if (user) {
+      loadPosts();
+    }
   }, [user]);
 
   console.log("profile", profile);
@@ -167,8 +173,8 @@ function Profile() {
 
       setfollowUsers((prev) => prev.filter((person) => person.id !== item.id));
 
-      // Refresh suggestions and other profile counts
-      window.dispatchEvent(new Event("followCountsUpdated"));
+      // Refresh profile using Redux
+      dispatch(profileUpdated());
     } catch (error) {
       console.log("Unfollow/remove error:", error);
       alert("Unable to update follow relationship");

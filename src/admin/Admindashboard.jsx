@@ -41,21 +41,94 @@ function AdminDashboard() {
   }, [navigate]);
   //------------------------check admin
 
-  function deleteUser(id) {
+  async function deleteUser(id) {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this user?",
     );
 
-    if (confirmDelete) {
-      axios
-        .delete(`http://localhost:3001/user/${id}`)
-        .then(() => {
-          setusers((previousUsers) => previousUsers.filter((u) => u.id !== id));
-        })
-        .catch((err) => {
-          console.log(err);
-          alert("Unable to delete user");
-        });
+    if (!confirmDelete) return;
+
+    const userToDelete = users.find((user) => user.id === id);
+
+    if (!userToDelete) {
+      alert("Unable to find user");
+      return;
+    }
+
+    try {
+      const username = userToDelete.username;
+      const [postsRes, profilesRes, suggestionsRes, followsRes, storiesRes] =
+        await Promise.all([
+          axios.get("http://localhost:3001/posts"),
+          axios.get("http://localhost:3001/profiles"),
+          axios.get("http://localhost:3001/suggestion"),
+          axios.get("http://localhost:3001/follows"),
+          axios.get("http://localhost:3001/story"),
+        ]);
+
+      const userPosts = postsRes.data.filter(
+        (post) => post.username === username,
+      );
+      const userProfiles = profilesRes.data.filter(
+        (profile) => profile.username === username,
+      );
+      const userSuggestions = suggestionsRes.data.filter(
+        (suggestion) => suggestion.username === username,
+      );
+      const userFollows = followsRes.data.filter(
+        (follow) =>
+          follow.follower === username || follow.following === username,
+      );
+      const userStories = storiesRes.data.filter(
+        (story) => story.username === username,
+      );
+      const postsLikedByUser = postsRes.data.filter(
+        (post) =>
+          post.username !== username && (post.likedBy ?? []).includes(username),
+      );
+
+      await Promise.all([
+        ...userPosts.map((post) =>
+          axios.delete(`http://localhost:3001/posts/${post.id}`),
+        ),
+        ...userProfiles.map((profile) =>
+          axios.delete(`http://localhost:3001/profiles/${profile.id}`),
+        ),
+        ...userSuggestions.map((suggestion) =>
+          axios.delete(`http://localhost:3001/suggestion/${suggestion.id}`),
+        ),
+        ...userFollows.map((follow) =>
+          axios.delete(`http://localhost:3001/follows/${follow.id}`),
+        ),
+        ...userStories.map((story) =>
+          axios.delete(`http://localhost:3001/story/${story.id}`),
+        ),
+        ...postsLikedByUser.map((post) => {
+          const likedBy = post.likedBy ?? [];
+          const updatedLikedBy = likedBy.filter((name) => name !== username);
+
+          return axios.patch(`http://localhost:3001/posts/${post.id}`, {
+            likedBy: updatedLikedBy,
+            likes: Math.max(
+              (post.likes ?? likedBy.length) -
+                (likedBy.length - updatedLikedBy.length),
+              0,
+            ),
+          });
+        }),
+      ]);
+
+      await axios.delete(`http://localhost:3001/user/${id}`);
+
+      setusers((previousUsers) =>
+        previousUsers.filter((user) => user.id !== id),
+      );
+      setposts((previousPosts) =>
+        previousPosts.filter((post) => post.username !== username),
+      );
+    } catch (err) {
+      console.log(err);
+      alert("Unable to delete user and related data");
     }
   }
   //------------------------delete the user

@@ -35,7 +35,8 @@ const router = createBrowserRouter([
       },
       {
         path: "/story/:id/:tot",
-        element: <Viewstory />,
+        element: <App />,
+        children: [{ index: true, element: <Viewstory /> }],
       },
     ],
   },

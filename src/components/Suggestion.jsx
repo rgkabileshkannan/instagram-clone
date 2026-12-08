@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { logout } from "../features/authslice";
+import { logout, profileUpdated } from "../features/authslice";
 
 function Suggestion() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
   const user = useSelector((state) => state.auth.user);
 
   const [profile, setprofile] = useState(null);
@@ -25,6 +26,10 @@ function Suggestion() {
             `http://localhost:3001/follows?follower=${encodeURIComponent(user)}`,
           ),
         ]);
+
+        if (!profileRes.ok || !profilesRes.ok || !followsRes.ok) {
+          throw new Error("Unable to load suggestion data");
+        }
 
         const myProfile = await profileRes.json();
         const allProfiles = await profilesRes.json();
@@ -62,6 +67,10 @@ function Suggestion() {
         `http://localhost:3001/follows?follower=${encodeURIComponent(user)}&following=${encodeURIComponent(targetUser.username)}`,
       );
 
+      if (!followsRes.ok) {
+        throw new Error("Unable to check follow relationship");
+      }
+
       const existingFollows = await followsRes.json();
 
       if (existingFollows.length > 0) {
@@ -73,9 +82,15 @@ function Suggestion() {
 
       // Get latest profiles
       const profilesRes = await fetch("http://localhost:3001/profiles");
+
+      if (!profilesRes.ok) {
+        throw new Error("Unable to load profiles");
+      }
+
       const profiles = await profilesRes.json();
 
       const myProfile = profiles.find((item) => item.username === user);
+
       const targetProfile = profiles.find(
         (item) => item.username === targetUser.username,
       );
@@ -147,8 +162,8 @@ function Suggestion() {
         prev.filter((item) => item.username !== targetUser.username),
       );
 
-      // Refresh profile counts if Profile is currently mounted
-      window.dispatchEvent(new Event("followCountsUpdated"));
+      // Refresh profile using Redux
+      dispatch(profileUpdated());
     } catch (error) {
       console.log("Follow error:", error);
       alert("Unable to follow user. Please try again.");
@@ -168,9 +183,14 @@ function Suggestion() {
                 src={profile.profileImage}
                 alt={`${profile.username} profile`}
               />
+
               <div className="suggestion-account__text">
                 <h2 className="suggestion-account__name">{profile.username}</h2>
-                <button type="button" className="suggestion-button suggestion-switch">
+
+                <button
+                  type="button"
+                  className="suggestion-button suggestion-switch"
+                >
                   Switch
                 </button>
               </div>
@@ -178,6 +198,7 @@ function Suggestion() {
           ) : (
             <p className="suggestion-loading">Loading profile...</p>
           )}
+
           <button
             type="button"
             className="suggestion-button suggestion-logout"
@@ -209,8 +230,10 @@ function Suggestion() {
                 src={sugg.profileImage}
                 alt={`${sugg.username} profile`}
               />
+
               <span className="suggestion-row__name">{sugg.username}</span>
             </div>
+
             <div className="suggestion-row__action">
               <button
                 className="suggestion-button suggestion-follow"
