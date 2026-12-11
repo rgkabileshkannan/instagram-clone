@@ -8,6 +8,7 @@ import {
   useDeletePostMutation,
   useGetPostsQuery,
 } from "../../api/apiSlice.js";
+import Sidebar from "../../../shared/components/layout/Sidebar.jsx";
 import "../admin-dashboard.css";
 import AdminPostsTable from "../components/AdminPostsTable.jsx";
 import AdminUsersTable from "../components/AdminUsersTable.jsx";
@@ -87,9 +88,7 @@ function AdminDashboardPage() {
       );
 
       await Promise.all([
-        ...userPosts.map((post) =>
-          httpClient.delete(`posts/${post.id}`),
-        ),
+        ...userPosts.map((post) => httpClient.delete(`posts/${post.id}`)),
         ...userProfiles.map((profile) =>
           httpClient.delete(`profiles/${profile.id}`),
         ),
@@ -99,9 +98,7 @@ function AdminDashboardPage() {
         ...userFollows.map((follow) =>
           httpClient.delete(`follows/${follow.id}`),
         ),
-        ...userStories.map((story) =>
-          httpClient.delete(`story/${story.id}`),
-        ),
+        ...userStories.map((story) => httpClient.delete(`story/${story.id}`)),
         ...postsLikedByUser.map((post) => {
           const likedBy = post.likedBy ?? [];
           const updatedLikedBy = likedBy.filter((name) => name !== username);
@@ -182,48 +179,56 @@ function AdminDashboardPage() {
   //------------------------remove user and role from local storage and navigate to login page
 
   return (
-    <div className="container mt-5">
-      <h2>Admin Dashboard</h2>
+    <div className="admin-layout">
+      <aside className="admin-layout__sidebar" aria-label="Sidebar">
+        <Sidebar variant="admin" />
+      </aside>
 
-      <button className="btn btn-danger" onClick={adminLogout}>
-        Logout
-      </button>
+      <main className="admin-layout__content">
+        <div className="container mt-5">
+          <h2>Admin Dashboard</h2>
 
-      <p>Welcome Admin!</p>
+          <button className="btn btn-danger" onClick={adminLogout}>
+            Logout
+          </button>
 
-      <div className="d-flex gap-4 mt-4">
-        <div className="card p-4">
-          <h5>Total Users</h5>
-          <h2>{users.filter((u) => u.role === "user").length}</h2>
+          <p>Welcome Admin!</p>
+
+          <div className="d-flex gap-4 mt-4">
+            <div className="card p-4">
+              <h5>Total Users</h5>
+              <h2>{users.filter((u) => u.role === "user").length}</h2>
+            </div>
+
+            <div className="card p-4">
+              <h5>Total Posts</h5>
+              <h2>{posts.length}</h2>
+            </div>
+          </div>
+
+          <div className="admin-dashboard__section mt-5" id="manage-users">
+            <h3>Manage Users</h3>
+
+            <AdminUsersTable
+              users={users}
+              loading={loading}
+              editId={editId}
+              newUsername={newUsername}
+              onUsernameChange={setnewUsername}
+              onEdit={editUser}
+              onUpdate={updateUser}
+              onCancel={() => seteditId(null)}
+              onDelete={deleteUser}
+            />
+          </div>
+
+          <div className="admin-dashboard__section mt-5" id="manage-posts">
+            <h3>Manage Posts</h3>
+
+            <AdminPostsTable posts={posts} onDelete={deletePost} />
+          </div>
         </div>
-
-        <div className="card p-4">
-          <h5>Total Posts</h5>
-          <h2>{posts.length}</h2>
-        </div>
-      </div>
-
-      <div className="mt-5">
-        <h3>Manage Users</h3>
-
-        <AdminUsersTable
-          users={users}
-          loading={loading}
-          editId={editId}
-          newUsername={newUsername}
-          onUsernameChange={setnewUsername}
-          onEdit={editUser}
-          onUpdate={updateUser}
-          onCancel={() => seteditId(null)}
-          onDelete={deleteUser}
-        />
-      </div>
-
-      <div className="mt-5">
-        <h3>Manage Posts</h3>
-
-        <AdminPostsTable posts={posts} onDelete={deletePost} />
-      </div>
+      </main>
     </div>
   );
 }

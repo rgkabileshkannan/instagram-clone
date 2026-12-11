@@ -31,7 +31,8 @@
   height: 100px;
 }
 
-.follow,.logo {
+.follow,
+.logo {
   color: #fff;
   background-color: #6060e9;
   border-radius: 10px;
@@ -81,7 +82,6 @@
 }
 
 .loginbox button {
-  background-color: ;
   color: #fff;
   cursor: pointer;
   border: none;
@@ -154,18 +154,24 @@
 
 .home-layout {
   background: #fff;
-  grid-template-columns: minmax(190px,250px) minmax(0,1fr) minmax(260px,320px);
+  grid-template-columns: minmax(190px, 250px) minmax(0, 1fr) minmax(
+      260px,
+      320px
+    );
   width: 100%;
   min-height: 100dvh;
   display: grid;
 }
 
-.home-layout__sidebar,.home-layout__content,.home-layout__suggestions {
+.home-layout__sidebar,
+.home-layout__content,
+.home-layout__suggestions {
   min-width: 0;
   overflow: visible;
 }
 
-.home-layout__sidebar,.home-layout__suggestions {
+.home-layout__sidebar,
+.home-layout__suggestions {
   align-self: start;
   height: 100dvh;
   position: sticky;
@@ -188,7 +194,7 @@
 }
 
 .sidebar-brand__wordmark {
-  width: min(100%,140px);
+  width: min(100%, 140px);
   height: auto;
   display: block;
 }
@@ -202,7 +208,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 100%;
-  font-size: .9rem;
+  font-size: 0.9rem;
   overflow: hidden;
 }
 
@@ -255,7 +261,7 @@
 
 @media (width<=1000px) {
   .home-layout {
-    grid-template-columns: minmax(180px,230px) minmax(0,1fr);
+    grid-template-columns: minmax(180px, 230px) minmax(0, 1fr);
   }
 }
 
@@ -267,7 +273,7 @@
 
 @media (width<=560px) {
   .home-layout {
-    grid-template-columns: 68px minmax(0,1fr);
+    grid-template-columns: 68px minmax(0, 1fr);
   }
 }
 
@@ -285,7 +291,9 @@
 }
 
 @media (width<=560px) {
-  .sidebar-brand__wordmark,.sidebar-brand__user,.sidebar-nav__label {
+  .sidebar-brand__wordmark,
+  .sidebar-brand__user,
+  .sidebar-nav__label {
     display: none;
   }
 }
