@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import HomeLayout from "./HomeLayout.jsx";
 import AdminDashboardPage from "../features/admin/pages/AdminDashboardPage.jsx";
+import AdminManagePostsPage from "../features/admin/pages/AdminManagePostsPage.jsx";
 import ChatPage from "../features/chat/pages/ChatPage.jsx";
 import FeedPage from "../features/feed/pages/FeedPage.jsx";
 import LoginPage from "../features/auth/pages/LoginPage.jsx";
@@ -35,7 +36,10 @@ const router = createBrowserRouter([
   },
   {
     element: <ProtectedRoute role="admin" />,
-    children: [{ path: "/admin/dashboard", element: <AdminDashboardPage /> }],
+    children: [
+      { path: "/admin/dashboard", element: <AdminDashboardPage /> },
+      { path: "/admin/posts", element: <AdminManagePostsPage /> },
+    ],
   },
 ]);
 

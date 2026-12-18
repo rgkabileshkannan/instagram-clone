@@ -12,12 +12,7 @@ import { Observer } from "json-server/lib/adapters/observer.js";
 import { parseWhere } from "json-server/lib/parse-where.js";
 import { isItem, Service } from "json-server/lib/service.js";
 import { Buffer } from "node:buffer";
-import {
-  randomBytes,
-  randomUUID,
-  scryptSync,
-  timingSafeEqual,
-} from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { WebSocket, WebSocketServer } from "ws";
 
 try {
@@ -138,7 +133,6 @@ if (migratedStories) {
 
 const service = new Service(db);
 const app = new App();
-const passwordHashBytes = 64;
 const reservedQueryKeys = new Set([
   "_sort",
   "_page",
@@ -147,29 +141,9 @@ const reservedQueryKeys = new Set([
   "_where",
 ]);
 
-function hashPassword(password) {
-  const salt = randomBytes(16).toString("hex");
-  return {
-    passwordSalt: salt,
-    passwordHash: scryptSync(password, salt, passwordHashBytes).toString("hex"),
-  };
-}
-
-function passwordMatches(account, password) {
-  if (!account.passwordHash || !account.passwordSalt) {
-    return account.password === password;
-  }
-
-  const expected = Buffer.from(account.passwordHash, "hex");
-  const actual = scryptSync(password, account.passwordSalt, passwordHashBytes);
-  return expected.length === actual.length && timingSafeEqual(expected, actual);
-}
-
 function publicUser(account) {
   const result = { ...account };
   delete result.password;
-  delete result.passwordHash;
-  delete result.passwordSalt;
   return result;
 }
 
@@ -200,20 +174,6 @@ function rejectOversizedMedia(body, res) {
     error: `Media files must be ${maxMediaSizeMb} MB or smaller.`,
   });
   return true;
-}
-
-let migratedPasswords = false;
-for (const account of db.data.user ?? []) {
-  if (typeof account.password === "string" && !account.passwordHash) {
-    const hashedPassword = hashPassword(account.password);
-    delete account.password;
-    Object.assign(account, hashedPassword);
-    migratedPasswords = true;
-  }
-}
-
-if (migratedPasswords) {
-  await db.write();
 }
 
 function parseListParams(req) {
@@ -316,23 +276,9 @@ app.post("/auth/login", async (req, res) => {
       (typeof user.email === "string" &&
         user.email.toLowerCase() === identity),
   );
-  if (!account || !passwordMatches(account, password)) {
+  if (!account || account.password !== password) {
     res.status(401).json({ error: "Invalid username or password." });
     return;
-  }
-
-  // Upgrade existing demo accounts the next time they sign in.
-  if (account.password && !account.passwordHash) {
-    const hashedPassword = hashPassword(password);
-    delete account.password;
-    Object.assign(account, hashedPassword);
-    try {
-      await db.write();
-    } catch (error) {
-      console.error("Unable to upgrade stored password:", error);
-      res.status(500).json({ error: "Unable to sign in. Please try again." });
-      return;
-    }
   }
 
   res.json(publicUser(account));
@@ -385,7 +331,7 @@ app.post("/auth/signup", async (req, res) => {
       email: cleanEmail,
       username: cleanUsername,
       role: "user",
-      ...hashPassword(password),
+      password,
     });
   } catch (error) {
     console.error("Unable to create account:", error);

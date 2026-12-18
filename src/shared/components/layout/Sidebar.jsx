@@ -1,10 +1,20 @@
-import { NavLink } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { logout } from "../../../features/auth/authSlice.js";
 import instagramLogo from "../../../assets/instagram-logo.png";
 import instagramWordmark from "../../../assets/Instatextlogo.webp";
 
 function Sidebar({ variant = "home" }) {
   const user = useSelector((state) => state.auth.user);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  function handleLogout() {
+    localStorage.removeItem("user");
+    localStorage.removeItem("role");
+    dispatch(logout());
+    navigate("/", { replace: true });
+  }
 
   return (
     <div className="sidebar-panel">
@@ -25,23 +35,24 @@ function Sidebar({ variant = "home" }) {
 
       {variant === "admin" ? (
         <nav className="sidebar-nav" aria-label="Admin navigation">
-          <a
-            href="#manage-users"
+          <NavLink
+            to="/admin/dashboard"
+            end
             className="sidebar-nav__link"
             aria-label="Manage users"
           >
             <i className="bi bi-people" aria-hidden="true"></i>
             <span className="sidebar-nav__label">Manage Users</span>
-          </a>
+          </NavLink>
 
-          <a
-            href="#manage-posts"
+          <NavLink
+            to="/admin/posts"
             className="sidebar-nav__link"
             aria-label="Manage posts"
           >
             <i className="bi bi-grid" aria-hidden="true"></i>
             <span className="sidebar-nav__label">Manage Posts</span>
-          </a>
+          </NavLink>
         </nav>
       ) : (
         <nav className="sidebar-nav" aria-label="Main navigation">
@@ -74,6 +85,16 @@ function Sidebar({ variant = "home" }) {
           </NavLink>
         </nav>
       )}
+
+      <button
+        type="button"
+        className="sidebar-logout"
+        onClick={handleLogout}
+        aria-label="Log out"
+      >
+        <i className="bi bi-box-arrow-right" aria-hidden="true"></i>
+        <span className="sidebar-nav__label">Log out</span>
+      </button>
     </div>
   );
 }

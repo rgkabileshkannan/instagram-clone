@@ -1,28 +1,18 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { logout } from "../../auth/authSlice.js";
 import httpClient from "../../../shared/services/httpClient.js";
-import {
-  apiSlice,
-  useDeletePostMutation,
-  useGetPostsQuery,
-} from "../../api/apiSlice.js";
+import { apiSlice, useGetPostsQuery } from "../../api/apiSlice.js";
+import { useDispatch } from "react-redux";
 import Sidebar from "../../../shared/components/layout/Sidebar.jsx";
 import "../admin-dashboard.css";
-import AdminPostsTable from "../components/AdminPostsTable.jsx";
 import AdminUsersTable from "../components/AdminUsersTable.jsx";
 
 function AdminDashboardPage() {
-  const navigate = useNavigate();
-
   const [users, setusers] = useState([]);
   const [usersLoading, setUsersLoading] = useState(true);
   const [editId, seteditId] = useState(null);
   const [newUsername, setnewUsername] = useState("");
   const dispatch = useDispatch();
   const postsQuery = useGetPostsQuery();
-  const [deletePostRequest] = useDeletePostMutation();
   const posts = postsQuery.data ?? [];
   const loading = usersLoading || postsQuery.isLoading;
 
@@ -152,32 +142,6 @@ function AdminDashboardPage() {
   }
   //------------------------update the user
 
-  async function deletePost(id) {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this post?",
-    );
-
-    if (!confirmDelete) return;
-
-    try {
-      await deletePostRequest(id).unwrap();
-      alert("Post deleted successfully");
-    } catch (error) {
-      console.error("Unable to delete post:", error);
-    }
-  }
-  //------------------------delete the post
-
-  function adminLogout() {
-    localStorage.removeItem("user");
-    localStorage.removeItem("role");
-
-    dispatch(logout());
-
-    navigate("/", { replace: true });
-  }
-  //------------------------remove user and role from local storage and navigate to login page
-
   return (
     <div className="admin-layout">
       <aside className="admin-layout__sidebar" aria-label="Sidebar">
@@ -187,10 +151,6 @@ function AdminDashboardPage() {
       <main className="admin-layout__content">
         <div className="container mt-5">
           <h2>Admin Dashboard</h2>
-
-          <button className="btn btn-danger" onClick={adminLogout}>
-            Logout
-          </button>
 
           <p>Welcome Admin!</p>
 
@@ -222,11 +182,6 @@ function AdminDashboardPage() {
             />
           </div>
 
-          <div className="admin-dashboard__section mt-5" id="manage-posts">
-            <h3>Manage Posts</h3>
-
-            <AdminPostsTable posts={posts} onDelete={deletePost} />
-          </div>
         </div>
       </main>
     </div>

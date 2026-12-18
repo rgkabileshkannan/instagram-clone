@@ -1,14 +1,9 @@
-import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
-import { logout } from "../../auth/authSlice.js";
+import { useSelector } from "react-redux";
 import profilePath from "../profilePath.js";
 import useSuggestions from "../hooks/useSuggestions.js";
 
 function SuggestionsPanel() {
-  const navigate = useNavigate();
-  const dispatch = useDispatch();
-
   const user = useSelector((state) => state.auth.user);
   const { profile, suggestions, followingId, followUser } =
     useSuggestions(user);
@@ -36,20 +31,6 @@ function SuggestionsPanel() {
             <p className="suggestion-loading">Loading profile...</p>
           )}
 
-          <button
-            type="button"
-            className="suggestion-button suggestion-logout"
-            onClick={() => {
-              localStorage.removeItem("user");
-              localStorage.removeItem("role");
-
-              dispatch(logout());
-
-              navigate("/", { replace: true });
-            }}
-          >
-            Log out
-          </button>
         </div>
       </section>
 

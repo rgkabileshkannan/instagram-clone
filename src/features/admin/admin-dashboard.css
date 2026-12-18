@@ -151,6 +151,22 @@
   box-shadow: 0 0 0 3px rgb(118 88 232 / 14%);
 }
 
+.admin-post-filters {
+  margin-bottom: 20px;
+  max-width: 360px;
+}
+
+.admin-post-filters .form-control {
+  border-color: #dfe3ed;
+  border-radius: 10px;
+  min-height: 44px;
+}
+
+.admin-post-filters .form-control:focus {
+  border-color: #8d78ed;
+  box-shadow: 0 0 0 3px rgb(118 88 232 / 14%);
+}
+
 .admin-user-filters__search {
   flex: 1;
 }
