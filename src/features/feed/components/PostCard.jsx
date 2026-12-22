@@ -14,9 +14,10 @@ function PostCard() {
   const [updatePost] = useUpdatePostMutation();
 
   async function handleLike(post) {
-    if (!user || loadingLike === post.id) return;
+    const recordId = post.recordId ?? post.id;
+    if (!user || loadingLike === recordId) return;
 
-    setloadingLike(post.id);
+    setloadingLike(recordId);
 
     try {
       const likedBy = post.likedBy ?? [];
@@ -31,7 +32,7 @@ function PostCard() {
         : (post.likes ?? 0) + 1;
 
       await updatePost({
-        id: post.id,
+        id: recordId,
         likes: updatedLikes,
         likedBy: updatedLikedBy,
       }).unwrap();
@@ -53,9 +54,10 @@ function PostCard() {
         <div className="post-feed__list">
           {posts.map((post) => {
             const isLiked = (post.likedBy ?? []).includes(user);
+            const recordId = post.recordId ?? post.id;
 
             return (
-              <article className="post-card" key={post.id}>
+              <article className="post-card" key={recordId}>
                 <div className="post-card__header">
                   <Link
                     className="post-card__profile-link"

@@ -38,7 +38,7 @@ function AdminPostsTable({ posts, onDelete }) {
         <tbody>
           {filteredPosts.length > 0 ? (
             filteredPosts.map((post) => (
-              <tr key={post.id}>
+              <tr key={post.recordId ?? post.id}>
                 <td>{post.id}</td>
                 <td>{post.username}</td>
                 <td>{post.caption}</td>
@@ -56,7 +56,7 @@ function AdminPostsTable({ posts, onDelete }) {
                 <td>
                   <button
                     className="btn btn-danger btn-sm"
-                    onClick={() => onDelete(post.id)}
+                    onClick={() => onDelete(post.recordId ?? post.id)}
                   >
                     Delete
                   </button>

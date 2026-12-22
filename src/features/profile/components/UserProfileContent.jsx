@@ -73,7 +73,7 @@ function UserProfileContent({
       {posts.length ? (
         <div className="profile-post-grid">
           {posts.map((post) => (
-            <div className="profile-post" key={post.id}>
+            <div className="profile-post" key={post.recordId ?? post.id}>
               <div className="profile-post-media">
                 {post.postImage?.startsWith("data:video/") ? (
                   <video

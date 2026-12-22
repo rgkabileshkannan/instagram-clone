@@ -99,7 +99,7 @@ function MyProfilePage() {
       <hr />
       <div className="profile-post-grid">
         {posts.map((post) => (
-          <div key={post.id} className="profile-post">
+          <div key={post.recordId ?? post.id} className="profile-post">
             <div className="profile-post-media">
               <img
                 src={post.postImage}
@@ -109,7 +109,7 @@ function MyProfilePage() {
             </div>
             <button
               className="btn btn-danger btn-sm w-100 mt-2"
-              onClick={() => profilePosts.deletePost(post.id)}
+              onClick={() => profilePosts.deletePost(post.recordId ?? post.id)}
             >
               <i className="bi bi-trash"></i> Delete Post
             </button>

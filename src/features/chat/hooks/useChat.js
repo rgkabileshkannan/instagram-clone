@@ -1,63 +1,34 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import useChatSocket from "./useChatSocket.js";
-import { API_BASE_URL } from "../../../shared/config/appConfig.js";
+import useLocalChat from "./useLocalChat.js";
+import { useGetProfilesQuery } from "../../api/apiSlice.js";
 
 function useChat(username, requestedContact) {
-  const [contacts, setContacts] = useState([]);
-  const [selectedContact, setSelectedContact] = useState("");
+  const [selectedContactState, setSelectedContactState] = useState("");
   const [draft, setDraft] = useState("");
   const [replyToId, setReplyToId] = useState(null);
   const [editingId, setEditingId] = useState(null);
   const [openMenuId, setOpenMenuId] = useState(null);
-  const [loadingContacts, setLoadingContacts] = useState(true);
   const latestMessageRef = useRef(null);
   const messageInputRef = useRef(null);
-  const { messages, connection, error, setError, sendAction } = useChatSocket(
+  const profilesQuery = useGetProfilesQuery(undefined, { skip: !username });
+  const contacts = useMemo(
+    () =>
+      (profilesQuery.data ?? []).filter(
+        (profile) => profile.username && profile.username !== username,
+      ),
+    [profilesQuery.data, username],
+  );
+  const selectedContact = contacts.some(
+    (person) => person.username === requestedContact,
+  )
+    ? requestedContact
+    : contacts.some((person) => person.username === selectedContactState)
+      ? selectedContactState
+      : "";
+  const { messages, connection, error, sendAction } = useLocalChat(
     username,
     setOpenMenuId,
   );
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadContacts() {
-      try {
-        const response = await fetch(`${API_BASE_URL}profiles`, {
-          signal: controller.signal,
-        });
-        if (!response.ok) {
-          throw new Error(`Unable to load profiles (${response.status}).`);
-        }
-
-        const profiles = await response.json();
-        if (!Array.isArray(profiles)) {
-          throw new Error("The profiles response was invalid.");
-        }
-
-        const people = profiles.filter(
-          (profile) => profile.username && profile.username !== username,
-        );
-        setContacts(people);
-        setSelectedContact((current) => {
-          if (people.some((person) => person.username === requestedContact)) {
-            return requestedContact;
-          }
-          return people.some((person) => person.username === current)
-            ? current
-            : "";
-        });
-      } catch (loadError) {
-        if (loadError.name !== "AbortError") {
-          setError(loadError.message || "Unable to load people to chat with.");
-        }
-      } finally {
-        if (!controller.signal.aborted) setLoadingContacts(false);
-      }
-    }
-
-    if (username) loadContacts();
-    return () => controller.abort();
-  }, [requestedContact, setError, username]);
 
   const conversation = useMemo(
     () =>
@@ -88,7 +59,7 @@ function useChat(username, requestedContact) {
   }
 
   function selectContact(contact) {
-    setSelectedContact(contact);
+    setSelectedContactState(contact);
     setOpenMenuId(null);
     clearComposer();
   }
@@ -146,8 +117,8 @@ function useChat(username, requestedContact) {
     editingId,
     openMenuId,
     connection,
-    error,
-    loadingContacts,
+    error: profilesQuery.error?.data?.error || error,
+    loadingContacts: profilesQuery.isLoading,
     replyToMessage,
     latestMessageRef,
     messageInputRef,

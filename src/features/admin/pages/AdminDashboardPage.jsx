@@ -1,34 +1,34 @@
-import { useEffect, useState } from "react";
-import httpClient from "../../../shared/services/httpClient.js";
+import { useState } from "react";
+import {
+  deleteUserAndRelatedData,
+  getCollection,
+  publicUser,
+  updateItem,
+} from "../../../shared/services/localDataStore.js";
 import { apiSlice, useGetPostsQuery } from "../../api/apiSlice.js";
 import { useDispatch } from "react-redux";
 import Sidebar from "../../../shared/components/layout/Sidebar.jsx";
 import "../admin-dashboard.css";
 import AdminUsersTable from "../components/AdminUsersTable.jsx";
 
+function getInitialUsers() {
+  try {
+    return { users: getCollection("user").map(publicUser), error: "" };
+  } catch (error) {
+    console.error("Unable to load users:", error);
+    return { users: [], error: "Unable to load users from browser storage." };
+  }
+}
+
 function AdminDashboardPage() {
-  const [users, setusers] = useState([]);
-  const [usersLoading, setUsersLoading] = useState(true);
+  const [userState, setUserState] = useState(getInitialUsers);
+  const { users, error: usersError } = userState;
   const [editId, seteditId] = useState(null);
   const [newUsername, setnewUsername] = useState("");
   const dispatch = useDispatch();
   const postsQuery = useGetPostsQuery();
   const posts = postsQuery.data ?? [];
-  const loading = usersLoading || postsQuery.isLoading;
-
-  useEffect(() => {
-    httpClient
-      .get("user")
-      .then((userRes) => {
-        setusers(userRes.data);
-      })
-      .catch((err) => {
-        console.log(err);
-      })
-      .finally(() => {
-        setUsersLoading(false);
-      });
-  }, []);
+  const loading = postsQuery.isLoading;
   //------------------------get user and post
 
   async function deleteUser(id) {
@@ -38,82 +38,18 @@ function AdminDashboardPage() {
 
     if (!confirmDelete) return;
 
-    const userToDelete = users.find((user) => user.id === id);
-
-    if (!userToDelete) {
-      alert("Unable to find user");
-      return;
-    }
-
     try {
-      const username = userToDelete.username;
-      const [postsRes, profilesRes, suggestionsRes, followsRes, storiesRes] =
-        await Promise.all([
-          httpClient.get("posts"),
-          httpClient.get("profiles"),
-          httpClient.get("suggestion"),
-          httpClient.get("follows"),
-          httpClient.get("story"),
-        ]);
-
-      const userPosts = postsRes.data.filter(
-        (post) => post.username === username,
-      );
-      const userProfiles = profilesRes.data.filter(
-        (profile) => profile.username === username,
-      );
-      const userSuggestions = suggestionsRes.data.filter(
-        (suggestion) => suggestion.username === username,
-      );
-      const userFollows = followsRes.data.filter(
-        (follow) =>
-          follow.follower === username || follow.following === username,
-      );
-      const userStories = storiesRes.data.filter(
-        (story) => story.username === username,
-      );
-      const postsLikedByUser = postsRes.data.filter(
-        (post) =>
-          post.username !== username && (post.likedBy ?? []).includes(username),
-      );
-
-      await Promise.all([
-        ...userPosts.map((post) => httpClient.delete(`posts/${post.id}`)),
-        ...userProfiles.map((profile) =>
-          httpClient.delete(`profiles/${profile.id}`),
-        ),
-        ...userSuggestions.map((suggestion) =>
-          httpClient.delete(`suggestion/${suggestion.id}`),
-        ),
-        ...userFollows.map((follow) =>
-          httpClient.delete(`follows/${follow.id}`),
-        ),
-        ...userStories.map((story) => httpClient.delete(`story/${story.id}`)),
-        ...postsLikedByUser.map((post) => {
-          const likedBy = post.likedBy ?? [];
-          const updatedLikedBy = likedBy.filter((name) => name !== username);
-
-          return httpClient.patch(`posts/${post.id}`, {
-            likedBy: updatedLikedBy,
-            likes: Math.max(
-              (post.likes ?? likedBy.length) -
-                (likedBy.length - updatedLikedBy.length),
-              0,
-            ),
-          });
-        }),
-      ]);
-
-      await httpClient.delete(`user/${id}`);
-
-      setusers((previousUsers) =>
-        previousUsers.filter((user) => user.id !== id),
+      deleteUserAndRelatedData(id);
+      setUserState((previous) => ({
+        ...previous,
+        users: previous.users.filter((user) => user.id !== id),
+      }),
       );
       dispatch(
         apiSlice.util.invalidateTags(["Profile", "Post", "Follow", "Story"]),
       );
-    } catch (err) {
-      console.log(err);
+    } catch (error) {
+      console.error("Unable to delete user and related data:", error);
       alert("Unable to delete user and related data");
     }
   }
@@ -125,20 +61,21 @@ function AdminDashboardPage() {
   }
 
   function updateUser(id) {
-    httpClient
-      .patch(`user/${id}`, {
-        username: newUsername,
-      })
-      .then((res) => {
-        setusers(users.map((u) => (u.id === id ? res.data : u)));
-
-        seteditId(null);
-        setnewUsername("");
-        alert("Username updated successfully");
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+    try {
+      const updatedUser = updateItem("user", id, { username: newUsername });
+      setUserState((previous) => ({
+        ...previous,
+        users: previous.users.map((user) =>
+          user.id === id ? publicUser(updatedUser) : user,
+        ),
+      }));
+      seteditId(null);
+      setnewUsername("");
+      alert("Username updated successfully");
+    } catch (error) {
+      console.error("Unable to update user:", error);
+      alert("Unable to update user");
+    }
   }
   //------------------------update the user
 
@@ -153,6 +90,7 @@ function AdminDashboardPage() {
           <h2>Admin Dashboard</h2>
 
           <p>Welcome Admin!</p>
+          {usersError && <p role="alert">{usersError}</p>}
 
           <div className="d-flex gap-4 mt-4">
             <div className="card p-4">

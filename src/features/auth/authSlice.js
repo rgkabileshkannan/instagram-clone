@@ -28,7 +28,6 @@ const authSlice = createSlice({
     updateusername: (state, action) => {
       state.user = action.payload;
     },
-
   },
 });
 

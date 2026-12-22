@@ -10,9 +10,8 @@ function ChatPage() {
   const chat = useChat(username, searchParams.get("with") ?? "");
 
   const connectionText = {
-    connected: "Connected",
-    connecting: "Connecting...",
-    disconnected: "Disconnected",
+    connected: "Local chat",
+    disconnected: "Unavailable",
   }[chat.connection];
 
   return (
