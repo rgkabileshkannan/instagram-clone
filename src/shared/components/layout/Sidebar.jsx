@@ -20,17 +20,16 @@ function Sidebar({ variant = "home" }) {
     <div className="sidebar-panel">
       <section className="sidebar-brand" aria-label="Instagram">
         <img
-          className="sidebar-brand__wordmark"
-          src={instagramWordmark}
-          alt="Instagram"
-        />
-        <img
           className="sidebar-brand__icon"
           src={instagramLogo}
           alt=""
           aria-hidden="true"
         />
-        {user && <span className="sidebar-brand__user">{user}</span>}
+        <img
+          className="sidebar-brand__wordmark"
+          src={instagramWordmark}
+          alt="Instagram"
+        />
       </section>
 
       {variant === "admin" ? (

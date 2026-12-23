@@ -9,8 +9,7 @@ function PostComposer({
   onCancel,
 }) {
   return (
-    <div className="card p-4 my-4">
-      <h5 className="mb-3">Create New Post</h5>
+    <div>
       <input
         type="file"
         accept="image/*,video/*"

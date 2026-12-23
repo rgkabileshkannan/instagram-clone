@@ -8,6 +8,7 @@ import "./features/profile/profile.css";
 import "./features/chat/chat.css";
 import router from "./app/router.jsx";
 import { store } from "./app/store.js";
+import "./shared/styles/buttons.css";
 
 createRoot(document.getElementById("root")).render(
   <Provider store={store}>

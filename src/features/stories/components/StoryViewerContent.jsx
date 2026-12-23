@@ -34,7 +34,7 @@ function StoryViewerContent({
           <div className="viewback d-flex justify-content-end">
             <button
               type="button"
-              className="viewbu d-inline-flex align-items-center"
+              className="d-inline-flex align-items-center"
               onClick={onClose}
             >
               Close
@@ -81,7 +81,7 @@ function StoryViewerContent({
           <div className="story-viewer__media">
             <button
               type="button"
-              className="story-navigation"
+              className="story-navigation button-icon"
               aria-label="Previous story"
               disabled={currentIndex === 0}
               onClick={onPrevious}
@@ -120,7 +120,7 @@ function StoryViewerContent({
 
             <button
               type="button"
-              className="story-navigation"
+              className="story-navigation button-icon"
               aria-label="Next story"
               disabled={currentIndex === storyCount - 1}
               onClick={onNext}

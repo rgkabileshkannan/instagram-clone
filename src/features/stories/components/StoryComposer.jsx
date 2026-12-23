@@ -146,7 +146,7 @@ function StoryComposer({ user, profileImage, onClose }) {
           <h2 id="story-composer-title">Add to your story</h2>
           <button
             type="button"
-            className="story-composer__close"
+            className="story-composer__close button-icon"
             aria-label="Close story creator"
             onClick={close}
           >

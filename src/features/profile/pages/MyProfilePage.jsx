@@ -2,6 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import FollowListDialog from "../components/FollowListDialog.jsx";
 import PostComposer from "../components/PostComposer.jsx";
 import ProfileEditor from "../components/ProfileEditor.jsx";
+import ProfileModal from "../components/ProfileModal.jsx";
 import useMyProfileData from "../hooks/useMyProfileData.js";
 import useProfileEditor from "../hooks/useProfileEditor.js";
 import useProfileFollows from "../hooks/useProfileFollows.js";
@@ -38,18 +39,24 @@ function MyProfilePage() {
                 <b>{posts.length}</b> posts
               </span>
               <button
+                className="button-plain"
                 type="button"
                 onClick={() => follows.openFollowList("followers")}
               >
                 <b>{profile.followers ?? 0}</b> followers
               </button>
               <button
+                className="button-plain"
                 type="button"
                 onClick={() => follows.openFollowList("following")}
               >
                 <b>{profile.following ?? 0}</b> following
               </button>
-              <button type="button" onClick={editor.startEdit}>
+              <button
+                className="button-plain"
+                type="button"
+                onClick={editor.startEdit}
+              >
                 <i className="bi bi-pencil-fill" aria-hidden="true"></i> edit
               </button>
             </div>
@@ -59,34 +66,42 @@ function MyProfilePage() {
           <p>{profile.bio}</p>
           <button
             className="btn btn-primary"
-            onClick={() => profilePosts.setAddPost(!profilePosts.addPost)}
+            onClick={() => profilePosts.setAddPost(true)}
           >
             + Add Post
           </button>
 
           {editor.edit && (
-            <ProfileEditor
-              profile={editor.draft ?? profile}
-              onChange={editor.handleChange}
-              onImageChange={editor.handleImageChange}
-              onSave={editor.updateProfile}
-            />
+            <ProfileModal title="Edit profile" onClose={editor.cancelEdit}>
+              <ProfileEditor
+                profile={editor.draft ?? profile}
+                onChange={editor.handleChange}
+                onImageChange={editor.handleImageChange}
+                onSave={editor.updateProfile}
+                onCancel={editor.cancelEdit}
+              />
+            </ProfileModal>
           )}
           {profilePosts.addPost && (
-            <PostComposer
-              postImage={profilePosts.postImage}
-              caption={profilePosts.caption}
-              location={profilePosts.location}
-              onImageChange={profilePosts.handlePostImage}
-              onCaptionChange={(event) =>
-                profilePosts.setCaption(event.target.value)
-              }
-              onLocationChange={(event) =>
-                profilePosts.setLocation(event.target.value)
-              }
-              onShare={profilePosts.addProfilePost}
-              onCancel={profilePosts.cancelPost}
-            />
+            <ProfileModal
+              title="Create New Post"
+              onClose={profilePosts.cancelPost}
+            >
+              <PostComposer
+                postImage={profilePosts.postImage}
+                caption={profilePosts.caption}
+                location={profilePosts.location}
+                onImageChange={profilePosts.handlePostImage}
+                onCaptionChange={(event) =>
+                  profilePosts.setCaption(event.target.value)
+                }
+                onLocationChange={(event) =>
+                  profilePosts.setLocation(event.target.value)
+                }
+                onShare={profilePosts.addProfilePost}
+                onCancel={profilePosts.cancelPost}
+              />
+            </ProfileModal>
           )}
         </div>
       ) : (

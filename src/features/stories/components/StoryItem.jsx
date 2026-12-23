@@ -10,7 +10,7 @@ function StoryItem({ group, seen, currentUser, onOpen, onAdd }) {
         {firstStory ? (
           <button
             type="button"
-            className="story-item__ring-button"
+            className="story-item__ring-button button-icon"
             aria-label={`View ${group.username}'s stories`}
             onClick={() => onOpen(firstStory)}
           >
@@ -64,7 +64,7 @@ function StoryItem({ group, seen, currentUser, onOpen, onAdd }) {
       {group.isCurrentUser && (
         <button
           type="button"
-          className="story-item__add"
+          className="story-item__add button-icon"
           aria-label="Add story"
           onClick={onAdd}
         >

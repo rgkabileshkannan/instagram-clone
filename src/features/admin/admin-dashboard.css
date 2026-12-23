@@ -43,22 +43,6 @@
   margin-bottom: 8px;
 }
 
-.admin-layout__content > .container > .btn-danger {
-  background: #e5485d;
-  border: 0;
-  border-radius: 10px;
-  font-weight: 600;
-  padding: 9px 16px;
-  transition:
-    background-color 160ms ease,
-    transform 160ms ease;
-}
-
-.admin-layout__content > .container > .btn-danger:hover {
-  background: #c93449;
-  transform: translateY(-1px);
-}
-
 .admin-layout__content > .container > p {
   color: #73788b;
   margin-bottom: 0;
@@ -202,16 +186,6 @@
 
 .admin-dashboard__section .table > tbody > tr:hover > td {
   background: #fafaff;
-}
-
-.admin-dashboard__section .table .btn {
-  border-radius: 8px;
-  font-weight: 600;
-}
-
-.admin-dashboard__section .table .btn-primary {
-  background: #7256dd;
-  border-color: #7256dd;
 }
 
 .admin-dashboard__section .table img {

@@ -27,7 +27,7 @@ function ChatContactList({
       <div className="chat-contact__profile">
         <button
           aria-label={`Open chat with ${contact.username}`}
-          className="chat-contact__avatar-button"
+          className="chat-contact__avatar-button button-icon"
           type="button"
         >
           {contact.profileImage ? (

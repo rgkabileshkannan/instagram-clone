@@ -95,11 +95,6 @@
   display: grid;
 }
 
-.chat-contact__avatar-button:focus-visible {
-  outline-offset: 2px;
-  outline: 2px solid #0095f6;
-}
-
 .chat-contact:hover,.chat-contact--active {
   background: #f2f2f2;
 }
@@ -267,21 +262,6 @@
   right: 0;
 }
 
-.chat-message-actions button {
-  color: #262626;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  background: 0 0;
-  border: 0;
-  border-radius: 5px;
-  padding: 8px 10px;
-}
-
-.chat-message-actions button:hover {
-  background: #f2f2f2;
-}
-
 .chat-conversation__empty {
   color: #65676b;
   text-align: center;
@@ -347,21 +327,6 @@
   border-radius: 22px;
   flex: 1;
   padding: 10px 14px;
-}
-
-.chat-composer button {
-  color: #0095f6;
-  font: inherit;
-  cursor: pointer;
-  background: 0 0;
-  border: 0;
-  padding: 0 12px;
-  font-weight: 600;
-}
-
-.chat-composer button:disabled {
-  color: #a8a8a8;
-  cursor: not-allowed;
 }
 
 .chat-error {

@@ -108,11 +108,6 @@
   margin: 0;
 }
 
-.story-navigation:disabled {
-  opacity: .4;
-  cursor: default;
-}
-
 .story-viewer__caption {
   overflow-wrap: anywhere;
   margin: 12px 0;
@@ -200,7 +195,7 @@
   cursor: pointer;
 }
 
-.story-item__ring-button:focus-visible,.story-item__ring-link:focus-visible {
+.story-item__ring-link:focus-visible {
   outline-offset: 3px;
   outline: 2px solid #0095f6;
 }

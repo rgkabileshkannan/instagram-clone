@@ -27,7 +27,7 @@ function FollowListDialog({
         <div className="d-flex justify-content-between align-items-center mb-3">
           <h5>{type === "followers" ? "Followers" : "Following"}</h5>
           <button
-            className="btn-close"
+            className="btn-close button-icon"
             aria-label="Close"
             onClick={onClose}
           />

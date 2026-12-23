@@ -49,11 +49,16 @@ function useProfileEditor(user, profile, dispatch) {
 
       localStorage.setItem("user", draft.username);
       dispatch(updateusername(draft.username));
-      setEdit(false);
+      cancelEdit();
     } catch (error) {
       console.error("Unable to update profile:", error);
       alert("Unable to update profile");
     }
+  }
+
+  function cancelEdit() {
+    setEdit(false);
+    setDraft(null);
   }
 
   return {
@@ -62,6 +67,7 @@ function useProfileEditor(user, profile, dispatch) {
       setDraft(profile);
       setEdit(true);
     },
+    cancelEdit,
     draft,
     handleChange,
     handleImageChange,

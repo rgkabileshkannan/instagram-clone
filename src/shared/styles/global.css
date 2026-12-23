@@ -42,11 +42,6 @@
   margin-right: 40px;
 }
 
-.viewbu {
-  width: 100px;
-  height: 30px;
-}
-
 .logincontainer {
   background-color: #fafafa;
   justify-content: center;
@@ -82,13 +77,8 @@
 }
 
 .loginbox button {
-  color: #fff;
-  cursor: pointer;
-  border: none;
-  border-radius: 5px;
   width: 100%;
   margin-top: 5px;
-  padding: 10px;
 }
 
 .loginbox p {
@@ -192,9 +182,8 @@
 }
 
 .sidebar-brand {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  gap: 8px;
   display: flex;
 }
 
@@ -205,7 +194,10 @@
 }
 
 .sidebar-brand__icon {
-  display: none;
+  object-fit: contain;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
 }
 
 .sidebar-brand__user {
@@ -332,10 +324,9 @@
 
 @media (width<=560px) {
   .sidebar-brand__icon {
-    object-fit: contain;
     width: 32px;
     height: 32px;
-    display: block;
+    flex-basis: 32px;
   }
 }
 

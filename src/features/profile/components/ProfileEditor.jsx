@@ -1,4 +1,4 @@
-function ProfileEditor({ profile, onChange, onImageChange, onSave }) {
+function ProfileEditor({ profile, onChange, onImageChange, onSave, onCancel }) {
   return (
     <div>
       <div className="my-3">
@@ -30,9 +30,14 @@ function ProfileEditor({ profile, onChange, onImageChange, onSave }) {
         placeholder="Enter your bio"
         onChange={onChange}
       />
-      <button className="btn btn-primary my-4" onClick={onSave}>
-        Update
-      </button>
+      <div className="d-flex gap-3 my-4">
+        <button type="button" className="btn btn-primary" onClick={onSave}>
+          Update
+        </button>
+        <button type="button" className="btn btn-secondary" onClick={onCancel}>
+          Cancel
+        </button>
+      </div>
     </div>
   );
 }

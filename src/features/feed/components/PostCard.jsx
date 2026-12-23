@@ -81,7 +81,7 @@ function PostCard() {
                 <div className="post-card__actions">
                   <button
                     type="button"
-                    className={`post-card__like-button${isLiked ? " is-liked" : ""}`}
+                    className={`post-card__like-button button-icon${isLiked ? " is-liked" : ""}`}
                     aria-label={isLiked ? "Unlike post" : "Like post"}
                     aria-pressed={isLiked}
                     onClick={() => handleLike(post)}

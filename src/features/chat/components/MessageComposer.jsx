@@ -24,7 +24,9 @@ function MessageComposer({
                     : " (original message unavailable)"
                 }`}
           </span>
-          <button onClick={onCancel} type="button">Cancel</button>
+          <button className="btn btn-secondary" onClick={onCancel} type="button">
+            Cancel
+          </button>
         </div>
       )}
       <input
@@ -37,6 +39,7 @@ function MessageComposer({
         value={draft}
       />
       <button
+        className="btn btn-primary"
         disabled={!draft.trim() || connection !== "connected"}
         type="submit"
       >

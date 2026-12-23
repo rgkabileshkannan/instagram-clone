@@ -1,0 +1,115 @@
+:root {
+  --app-button-primary: #0095f6;
+  --app-button-primary-hover: #1877f2;
+  --app-button-danger: #dc3545;
+  --app-button-danger-hover: #bb2d3b;
+  --app-button-neutral: #f3f4f6;
+  --app-button-neutral-hover: #e9edf3;
+  --app-button-border: #d0d5dd;
+  --app-button-text: #262626;
+  --app-button-radius: 8px;
+  --app-button-height: 40px;
+  --app-button-focus: rgb(0 149 246 / 30%);
+}
+
+button:not(.button-icon):not(.button-plain) {
+  appearance: none;
+  min-height: var(--app-button-height);
+  padding: 8px 14px;
+  color: var(--app-button-color, var(--app-button-text));
+  background: var(--app-button-background, #fff);
+  border: 1px solid var(--app-button-border-color, var(--app-button-border));
+  border-radius: var(--app-button-radius);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+button.btn-primary,
+button.user-profile-action--primary,
+button.suggestion-button {
+  --app-button-color: #fff;
+  --app-button-background: var(--app-button-primary);
+  --app-button-border-color: var(--app-button-primary);
+  --app-button-hover-color: #fff;
+  --app-button-hover-background: var(--app-button-primary-hover);
+  --app-button-hover-border-color: var(--app-button-primary-hover);
+}
+
+button.btn-secondary,
+button.btn-outline-secondary,
+button.user-profile-action:not(.user-profile-action--primary) {
+  --app-button-background: var(--app-button-neutral);
+  --app-button-border-color: var(--app-button-border);
+  --app-button-hover-background: var(--app-button-neutral-hover);
+  --app-button-hover-border-color: var(--app-button-border);
+}
+
+button.btn-danger,
+button.btn-outline-danger {
+  --app-button-color: #fff;
+  --app-button-background: var(--app-button-danger);
+  --app-button-border-color: var(--app-button-danger);
+  --app-button-hover-color: #fff;
+  --app-button-hover-background: var(--app-button-danger-hover);
+  --app-button-hover-border-color: var(--app-button-danger-hover);
+}
+
+button.sidebar-logout {
+  --app-button-background: transparent;
+  --app-button-border-color: transparent;
+  --app-button-hover-color: #b42318;
+  --app-button-hover-background: #fff1f0;
+  --app-button-hover-border-color: transparent;
+}
+
+button:not(.button-icon):not(.button-plain):hover:not(:disabled) {
+  color: var(--app-button-hover-color, var(--app-button-color, var(--app-button-text)));
+  background: var(--app-button-hover-background, var(--app-button-neutral-hover));
+  border-color: var(--app-button-hover-border-color, var(--app-button-border));
+  transform: translateY(-1px);
+}
+
+button:not(.button-icon):not(.button-plain):active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button.button-plain {
+  min-height: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.button-plain:hover:not(:disabled) {
+  color: var(--app-button-primary-hover);
+  text-decoration: underline;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--app-button-focus);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
+}

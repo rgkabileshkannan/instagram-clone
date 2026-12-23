@@ -83,8 +83,15 @@ function AdminUsersTable({
                             onUsernameChange(event.target.value)
                           }
                         />
-                        <button onClick={() => onUpdate(user.id)}>Save</button>
-                        <button onClick={onCancel}>Cancel</button>
+                        <button
+                          className="btn btn-primary"
+                          onClick={() => onUpdate(user.id)}
+                        >
+                          Save
+                        </button>
+                        <button className="btn btn-secondary" onClick={onCancel}>
+                          Cancel
+                        </button>
                       </>
                     ) : (
                       <>
